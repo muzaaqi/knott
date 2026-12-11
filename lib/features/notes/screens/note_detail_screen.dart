@@ -1,11 +1,11 @@
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
+import '../../../app/routes.dart';
 import '../../../core/theme/app_colors.dart';
 import '../../../core/widgets/confirm_dialog.dart';
 import '../models/note.dart';
 import '../repositories/note_repository.dart';
-import '../../../app/routes.dart';
 
 class NoteDetailScreen extends StatefulWidget {
   const NoteDetailScreen({super.key, required this.noteId, this.repository});
@@ -24,6 +24,8 @@ class _NoteDetailScreenState extends State<NoteDetailScreen> {
 
   bool _isLoading = true;
   bool _isDeleting = false;
+  bool _isUpdatingPin = false;
+
   String? _errorMessage;
 
   @override
@@ -67,6 +69,7 @@ class _NoteDetailScreenState extends State<NoteDetailScreen> {
     }
   }
 
+  // NAVIGATION: Open edit form.
   Future<void> _editNote() async {
     final note = _note;
 
@@ -74,6 +77,7 @@ class _NoteDetailScreenState extends State<NoteDetailScreen> {
 
     final result = await Navigator.of(context)
         .pushNamed<bool>(AppRoutes.noteForm, arguments: note);
+
     if (!mounted) return;
 
     if (result == true) {
@@ -81,10 +85,74 @@ class _NoteDetailScreenState extends State<NoteDetailScreen> {
     }
   }
 
+  // PIN: Toggle pin status.
+  Future<void> _togglePin() async {
+    final note = _note;
+    final noteId = note?.id;
+
+    if (note == null || noteId == null || _isUpdatingPin || _isDeleting) {
+      return;
+    }
+
+    final newPinStatus = !note.isPinned;
+
+    setState(() {
+      _isUpdatingPin = true;
+    });
+
+    try {
+      final updatedRows = await _repository.updatePinStatus(
+        noteId,
+        isPinned: newPinStatus,
+      );
+
+      if (!mounted) return;
+
+      if (updatedRows == 0) {
+        ScaffoldMessenger.of(context).showSnackBar(
+          const SnackBar(content: Text('Catatan tidak ditemukan.')),
+        );
+        return;
+      }
+
+      await _loadNote();
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(
+          content: Text(
+            newPinStatus
+                ? 'Catatan berhasil disematkan.'
+                : 'Sematan catatan dilepas.',
+          ),
+        ),
+      );
+    } catch (error, stackTrace) {
+      debugPrint('Failed to update note pin: $error');
+      debugPrintStack(stackTrace: stackTrace);
+
+      if (!mounted) return;
+
+      ScaffoldMessenger.of(context).showSnackBar(
+        const SnackBar(content: Text('Status pin gagal diperbarui.')),
+      );
+    } finally {
+      if (mounted) {
+        setState(() {
+          _isUpdatingPin = false;
+        });
+      }
+    }
+  }
+
+  // DELETE: Delete note with confirmation.
   Future<void> _deleteNote() async {
     final note = _note;
 
-    if (note == null || note.id == null || _isDeleting) return;
+    if (note == null || note.id == null || _isDeleting || _isUpdatingPin) {
+      return;
+    }
 
     final confirmed = await showConfirmDialog(
       context: context,
@@ -229,13 +297,25 @@ class _NoteDetailScreenState extends State<NoteDetailScreen> {
         actions: [
           if (note != null) ...[
             IconButton(
+              tooltip: note.isPinned ? 'Lepas sematan' : 'Sematkan',
+              onPressed: _isDeleting || _isUpdatingPin ? null : _togglePin,
+              icon: Icon(
+                note.isPinned
+                    ? Icons.push_pin_rounded
+                    : Icons.push_pin_outlined,
+                color: note.isPinned
+                    ? AppColors.pinned
+                    : AppColors.textSecondary,
+              ),
+            ),
+            IconButton(
               tooltip: 'Edit catatan',
-              onPressed: _isDeleting ? null : _editNote,
+              onPressed: _isDeleting || _isUpdatingPin ? null : _editNote,
               icon: const Icon(Icons.edit_outlined),
             ),
             IconButton(
               tooltip: 'Hapus catatan',
-              onPressed: _isDeleting ? null : _deleteNote,
+              onPressed: _isDeleting || _isUpdatingPin ? null : _deleteNote,
               icon: Icon(
                 Icons.delete_outline_rounded,
                 color: Theme.of(context).colorScheme.error,
