@@ -1,5 +1,5 @@
 # Product Requirements Document (PRD)
-# Flutter Notes App
+# Knott
 
 **Status:** Draft  
 **Versi:** 1.0  
