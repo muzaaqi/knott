@@ -1,7 +1,13 @@
-import 'package:material_ui/material_ui.dart';
+
+import 'package:flutter/widgets.dart' show WidgetsFlutterBinding, runApp;
+import 'package:intl/date_symbol_data_local.dart';
 
 import 'app/app.dart';
 
-void main() {
+Future<void> main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+
+  await initializeDateFormatting('id_ID');
+
   runApp(const KnottApp());
 }
