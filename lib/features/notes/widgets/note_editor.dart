@@ -1,4 +1,3 @@
-
 import 'package:material_ui/material_ui.dart';
 
 class NoteEditor extends StatelessWidget {
@@ -54,4 +53,3 @@ class NoteEditor extends StatelessWidget {
     );
   }
 }
-

@@ -1,4 +1,3 @@
-
 import 'package:intl/intl.dart';
 import 'package:material_ui/material_ui.dart';
 
@@ -6,11 +5,7 @@ import '../../../core/theme/app_colors.dart';
 import '../models/note.dart';
 
 class NoteCard extends StatelessWidget {
-  const NoteCard({
-    super.key,
-    required this.note,
-    this.onTap,
-  });
+  const NoteCard({super.key, required this.note, this.onTap});
 
   final Note note;
   final VoidCallback? onTap;
@@ -22,17 +17,13 @@ class NoteCard extends StatelessWidget {
       'id_ID',
     ).format(note.updatedAt);
 
-    final preview = note.content
-        .replaceAll(RegExp(r'\s+'), ' ')
-        .trim();
+    final preview = note.content.replaceAll(RegExp(r'\s+'), ' ').trim();
 
     return Material(
       color: AppColors.surface,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
-        side: const BorderSide(
-          color: AppColors.outline,
-        ),
+        side: const BorderSide(color: AppColors.outline),
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(
@@ -67,9 +58,8 @@ class NoteCard extends StatelessWidget {
                 preview,
                 maxLines: 3,
                 overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                      color: AppColors.textSecondary,
-                    ),
+                style: Theme.of(context).textTheme.bodyMedium
+                    ?.copyWith(color: AppColors.textSecondary),
               ),
               const SizedBox(height: 14),
               Row(
@@ -93,4 +83,3 @@ class NoteCard extends StatelessWidget {
     );
   }
 }
-

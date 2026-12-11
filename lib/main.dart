@@ -1,4 +1,3 @@
-
 import 'package:flutter/widgets.dart' show WidgetsFlutterBinding, runApp;
 import 'package:intl/date_symbol_data_local.dart';
 

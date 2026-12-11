@@ -1,13 +1,9 @@
-
 import 'package:material_ui/material_ui.dart';
 
 import '../../../core/theme/app_colors.dart';
 
 class NoteEmptyState extends StatelessWidget {
-  const NoteEmptyState({
-    super.key,
-    required this.onCreateNote,
-  });
+  const NoteEmptyState({super.key, required this.onCreateNote});
 
   final VoidCallback onCreateNote;
 
@@ -35,9 +31,8 @@ class NoteEmptyState extends StatelessWidget {
               'Mulai tulis ide, pikiran, atau hal penting '
               'yang ingin kamu simpan.',
               textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: AppColors.textSecondary,
-                  ),
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(color: AppColors.textSecondary),
             ),
             const SizedBox(height: 24),
             FilledButton.icon(
@@ -51,4 +46,3 @@ class NoteEmptyState extends StatelessWidget {
     );
   }
 }
-

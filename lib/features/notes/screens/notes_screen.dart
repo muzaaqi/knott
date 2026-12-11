@@ -1,4 +1,3 @@
-
 import 'package:material_ui/material_ui.dart';
 
 import '../../../app/routes.dart';
@@ -9,10 +8,7 @@ import '../widgets/note_card.dart';
 import '../widgets/note_empty_state.dart';
 
 class NotesScreen extends StatefulWidget {
-  const NotesScreen({
-    super.key,
-    this.repository,
-  });
+  const NotesScreen({super.key, this.repository});
 
   final NoteRepository? repository;
 
@@ -37,9 +33,7 @@ class _NotesScreenState extends State<NotesScreen> {
     _loadNotes();
   }
 
-  Future<void> _loadNotes({
-    bool showLoading = true,
-  }) async {
+  Future<void> _loadNotes({bool showLoading = true}) async {
     if (showLoading && mounted) {
       setState(() {
         _isLoading = true;
@@ -71,9 +65,8 @@ class _NotesScreenState extends State<NotesScreen> {
   }
 
   Future<void> _openCreateNote() async {
-    final result = await Navigator.of(context).pushNamed<bool>(
-      AppRoutes.noteForm,
-    );
+    final result = await Navigator.of(context)
+        .pushNamed<bool>(AppRoutes.noteForm);
 
     if (!mounted) return;
 
@@ -82,10 +75,21 @@ class _NotesScreenState extends State<NotesScreen> {
     }
   }
 
+  Future<void> _openNoteDetail(Note note) async {
+    final noteId = note.id;
+
+    if (noteId == null) return;
+
+    await Navigator.of(context)
+        .pushNamed<bool>(AppRoutes.noteDetail, arguments: noteId);
+
+    if (!mounted) return;
+
+    await _loadNotes();
+  }
+
   Widget _buildLoadingState() {
-    return const Center(
-      child: CircularProgressIndicator(),
-    );
+    return const Center(child: CircularProgressIndicator());
   }
 
   Widget _buildErrorState() {
@@ -109,9 +113,8 @@ class _NotesScreenState extends State<NotesScreen> {
             Text(
               _errorMessage ?? 'Gagal memuat catatan.',
               textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                    color: AppColors.textSecondary,
-                  ),
+              style: Theme.of(context).textTheme.bodyMedium
+                  ?.copyWith(color: AppColors.textSecondary),
             ),
             const SizedBox(height: 20),
             OutlinedButton.icon(
@@ -136,43 +139,34 @@ class _NotesScreenState extends State<NotesScreen> {
         physics: const AlwaysScrollableScrollPhysics(),
         padding: const EdgeInsets.fromLTRB(20, 20, 20, 100),
         children: [
-          Text(
-            'Catatanmu',
-            style: Theme.of(context).textTheme.headlineMedium,
-          ),
+          Text('Catatanmu', style: Theme.of(context).textTheme.headlineMedium),
           const SizedBox(height: 6),
           Text(
             'Semua ide dan hal penting tersimpan di sini.',
-            style: Theme.of(context).textTheme.bodyMedium?.copyWith(
-                  color: AppColors.textSecondary,
-                ),
+            style: Theme.of(context).textTheme.bodyMedium
+                ?.copyWith(color: AppColors.textSecondary),
           ),
           if (pinnedNotes.isNotEmpty) ...[
             const SizedBox(height: 32),
-            _SectionHeading(
-              title: 'Disematkan',
-              icon: Icons.push_pin_outlined,
-            ),
+            _SectionHeading(title: 'Disematkan', icon: Icons.push_pin_outlined),
             const SizedBox(height: 14),
             ...pinnedNotes.map(
               (note) => Padding(
                 padding: const EdgeInsets.only(bottom: 12),
-                child: NoteCard(note: note),
+                child: NoteCard(note: note, onTap: () => _openNoteDetail(note)),
               ),
             ),
           ],
           if (regularNotes.isNotEmpty) ...[
             const SizedBox(height: 24),
             _SectionHeading(
-              title: pinnedNotes.isNotEmpty
-                  ? 'Lainnya'
-                  : 'Semua catatan',
+              title: pinnedNotes.isNotEmpty ? 'Lainnya' : 'Semua catatan',
             ),
             const SizedBox(height: 14),
             ...regularNotes.map(
               (note) => Padding(
                 padding: const EdgeInsets.only(bottom: 12),
-                child: NoteCard(note: note),
+                child: NoteCard(note: note, onTap: () => _openNoteDetail(note)),
               ),
             ),
           ],
@@ -192,19 +186,14 @@ class _NotesScreenState extends State<NotesScreen> {
     } else if (_errorMessage != null && !hasNotes) {
       body = _buildErrorState();
     } else if (!hasNotes) {
-      body = NoteEmptyState(
-        onCreateNote: _openCreateNote,
-      );
+      body = NoteEmptyState(onCreateNote: _openCreateNote);
     } else {
       body = _buildNotesList();
     }
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(
-          'Knott',
-          style: Theme.of(context).textTheme.titleLarge,
-        ),
+        title: Text('Knott', style: Theme.of(context).textTheme.titleLarge),
       ),
       body: body,
       floatingActionButton: hasNotes
@@ -219,10 +208,7 @@ class _NotesScreenState extends State<NotesScreen> {
 }
 
 class _SectionHeading extends StatelessWidget {
-  const _SectionHeading({
-    required this.title,
-    this.icon,
-  });
+  const _SectionHeading({required this.title, this.icon});
 
   final String title;
   final IconData? icon;
@@ -232,21 +218,15 @@ class _SectionHeading extends StatelessWidget {
     return Row(
       children: [
         if (icon != null) ...[
-          Icon(
-            icon,
-            size: 17,
-            color: AppColors.textSecondary,
-          ),
+          Icon(icon, size: 17, color: AppColors.textSecondary),
           const SizedBox(width: 8),
         ],
         Text(
           title,
-          style: Theme.of(context).textTheme.titleSmall?.copyWith(
-                color: AppColors.textSecondary,
-              ),
+          style: Theme.of(context).textTheme.titleSmall
+              ?.copyWith(color: AppColors.textSecondary),
         ),
       ],
     );
   }
 }
-
