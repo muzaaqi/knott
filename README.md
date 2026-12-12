@@ -5,6 +5,24 @@
 
 Aplikasi pencatatan sederhana berbasis Flutter dengan SQLite sebagai penyimpanan lokal. Dirancang untuk membantu pengguna membuat, mengelola, dan mengorganisasi catatan sehari-hari melalui antarmuka yang bersih dan mudah digunakan.
 
+## Screenshots
+
+<table>
+  <tr>
+    <td align="center"><img src=".github/assets/empty-state.jpg" alt="Tampilan saat belum ada catatan" width="180"><br><sub>Belum ada catatan</sub></td>
+    <td align="center"><img src=".github/assets/notes-list.jpg" alt="Daftar catatan" width="180"><br><sub>Daftar catatan</sub></td>
+    <td align="center"><img src=".github/assets/note-detail.jpg" alt="Detail catatan" width="180"><br><sub>Detail catatan</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src=".github/assets/edit-note.jpg" alt="Form edit catatan" width="180"><br><sub>Edit catatan</sub></td>
+    <td align="center"><img src=".github/assets/pinned-note.jpg" alt="Catatan yang disematkan" width="180"><br><sub>Catatan disematkan</sub></td>
+    <td align="center"><img src=".github/assets/regular-notes.jpg" alt="Daftar catatan lainnya" width="180"><br><sub>Catatan lainnya</sub></td>
+  </tr>
+  <tr>
+    <td align="center"><img src=".github/assets/delete-confirmation.jpg" alt="Konfirmasi penghapusan catatan" width="180"><br><sub>Konfirmasi hapus</sub></td>
+  </tr>
+</table>
+
 ## Features
 
 - **Create Notes** — Membuat catatan baru dengan judul dan isi.
