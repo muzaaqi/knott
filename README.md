@@ -1,5 +1,8 @@
 # Knott
 
+![Flutter 3.50.1](https://shieldcn.dev/badge/Flutter-3.50.1-02569B.svg?logo=flutter)
+![Dart 3.14.0](https://shieldcn.dev/badge/Dart-3.14.0-0175C2.svg?logo=dart)
+
 Aplikasi pencatatan sederhana berbasis Flutter dengan SQLite sebagai penyimpanan lokal. Dirancang untuk membantu pengguna membuat, mengelola, dan mengorganisasi catatan sehari-hari melalui antarmuka yang bersih dan mudah digunakan.
 
 ## Features
