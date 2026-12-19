@@ -1,9 +1,29 @@
 # Knott
 
-![Flutter 3.50.1](https://shieldcn.dev/badge/Flutter-3.50.1-02569B.svg?logo=flutter)
-![Dart 3.14.0](https://shieldcn.dev/badge/Dart-3.14.0-0175C2.svg?logo=dart)
+<p align="center">
+  <a href="https://flutter.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/Flutter-3.50.1.svg?logo=flutter&variant=secondary&size=sm&mode=dark" /><img src="https://shieldcn.dev/badge/Flutter-3.50.1.svg?logo=flutter&variant=secondary&size=sm&mode=light" alt="Flutter" /></picture></a>
+  <a href="https://dart.dev"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/Dart-3.14.0.svg?logo=dart&variant=secondary&size=sm&mode=dark" /><img src="https://shieldcn.dev/badge/Dart-3.14.0.svg?logo=dart&variant=secondary&size=sm&mode=light" alt="Dart" /></picture></a>
+  <a href="https://sqlite.org"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/DB-SQLite.svg?logo=sqlite&variant=secondary&size=sm&mode=dark" /><img src="https://shieldcn.dev/badge/DB-SQLite.svg?logo=sqlite&variant=secondary&size=sm&mode=light" alt="SQLite" /></picture></a>
+  <a href="https://m3.material.io"><picture><source media="(prefers-color-scheme: dark)" srcset="https://shieldcn.dev/badge/UI-Material%203.svg?variant=secondary&size=sm&mode=dark" /><img src="https://shieldcn.dev/badge/UI-Material%203.svg?variant=secondary&size=sm&mode=light" alt="Material 3" /></picture></a>
+</p>
 
 Aplikasi pencatatan sederhana berbasis Flutter dengan SQLite sebagai penyimpanan lokal. Dirancang untuk membantu pengguna membuat, mengelola, dan mengorganisasi catatan sehari-hari melalui antarmuka yang bersih dan mudah digunakan.
+
+## Daftar Isi
+
+- [Screenshots](#screenshots)
+- [Features](#features)
+- [Tech Stack](#tech-stack)
+- [Requirements](#requirements)
+- [Getting Started](#getting-started)
+- [Konfigurasi Environment](#konfigurasi-environment)
+- [Project Structure](#project-structure)
+- [Architecture](#architecture)
+- [Database](#database)
+- [Development Commands](#development-commands)
+- [Testing](#testing)
+- [Kontribusi](#kontribusi)
+- [License](#license)
 
 ## Screenshots
 
@@ -93,16 +113,9 @@ dart --version
 Clone repository proyek:
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/muzaaqi/knott.git
+cd knott
 ```
-
-Masuk ke direktori proyek:
-
-```bash
-cd notes_app
-```
-
-Ganti `<repository-url>` dengan URL repository proyek yang sebenarnya.
 
 ### 2. Install Dependencies
 
@@ -134,12 +147,16 @@ Untuk menjalankan pada perangkat tertentu:
 flutter run -d <device-id>
 ```
 
+## Konfigurasi Environment
+
+Tidak diperlukan berkas `.env` atau API key eksternal. Seluruh data catatan disimpan secara lokal di perangkat menggunakan SQLite (`notes.db`).
+
 ## Project Structure
 
 Proyek menggunakan **Feature-Based Architecture** dengan pemisahan direktori `app`, `core`, dan `features`.
 
 ```text
-notes_app/
+knott/
 ├── android/
 │
 ├── assets/
@@ -358,6 +375,12 @@ The initial release focuses on core note management functionality.
 Features such as cloud synchronization, authentication, note sharing, attachments, reminders, categories, and rich text editing are outside the current project scope.
 
 Additional features should only be introduced when they provide clear value and do not compromise the simplicity of the application.
+
+## Kontribusi
+
+1. Fork repositori ini.
+2. Buat branch fitur (`git checkout -b feat/nama-fitur`).
+3. Commit perubahan lalu buka Pull Request.
 
 ## License
 
